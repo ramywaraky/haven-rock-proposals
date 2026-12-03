@@ -33,7 +33,21 @@ var OPTS=[
  {k:'P6',g:'Home: first section',t:'Band along the bottom of the hero'},
  {k:'L1',g:'Home: first section',t:'Lockup: hairline divider'},
  {k:'L2',g:'Home: first section',t:'Lockup: framed plaque'},
- {k:'L3',g:'Home: first section',t:'Lockup: between gold rules'}
+ {k:'L3',g:'Home: first section',t:'Lockup: between gold rules'},
+ {k:'HD1',g:'Header',t:'Logo beside Haven Rock'},
+ {k:'HD2',g:'Header',t:'Two-line credit beside the logo'},
+ {k:'HD3',g:'Header',t:'Partnership line under Haven Rock'},
+ {k:'HD4',g:'Header',t:'Haven Rock × Prudential lockup'},
+ {k:'HD5',g:'Header',t:'Prudential symbol beside the logo'},
+ {k:'HD6',g:'Header',t:'Outlined partnership pill'},
+ {k:'HD7',g:'Header',t:'Light strip under the header'},
+ {k:'HD8',g:'Header',t:'Medallion hanging from the header'},
+ {k:'HD9',g:'Header',t:'Gold ribbon under the button'},
+ {k:'HD10',g:'Header',t:'Seal on the header line'},
+ {k:'HD11',g:'Header',t:'Light header'},
+ {k:'HD12',g:'Header',t:'Prudential at the far right'},
+ {k:'HD13',g:'Header',t:'Light header with partnership line'},
+ {k:'HD14',g:'Header',t:'Appears when you scroll'}
 ];
 var st={S1:true};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s;}catch(e){}
@@ -70,7 +84,22 @@ var BUILD={
  H12:function(){var s=document.querySelector('main>section:first-child');if(!s)return;s.appendChild(el('div','pru-x pru-h12','<img src="'+MARK+'" alt="Prudential"><span>'+PH+'</span>'));},
  H13:function(){var c=document.querySelector('main>section:first-child .container-site');if(!c)return;c.appendChild(el('div','pru-x pru-h13','<div class="pru-ros">'+seal('h13')+'<span class="rb l"></span><span class="rb r"></span></div>'));},
  H14:function(){var c=document.querySelector('main>section:first-child .hero-center');if(!c)return;c.style.position='relative';c.prepend(el('div','pru-x pru-h14','<img src="'+MARK+'" alt="">'));},
- N:function(){[].forEach.call(document.querySelectorAll('header a[aria-label="Haven Rock home"]>span'),function(sp){sp.appendChild(el('span','pru-x pru-n','<i></i><img src="'+LOGO+'" alt="Prudential">'));});},
+ HD1:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd1','<i></i><img src="'+LOGO+'" alt="Prudential">'));});},
+ HD2:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd2','<i></i><span><small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential"></span>'));});},
+ HD3:function(){document.documentElement.classList.add('pru-hdc');[].forEach.call(document.querySelectorAll('header a[aria-label="Haven Rock home"]>span>span.flex-col'),function(c){c.appendChild(el('span','pru-x pru-hd3','<small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential">'));});},
+ HD4:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd4','<b>×</b><img src="'+LOGO+'" alt="Prudential">'));});},
+ HD5:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd5','<i></i><span class="pru-hd5-c"><img src="'+MARK+'" alt="Prudential"></span><small>In Partnership<br>With Prudential</small>'));});},
+ HD6:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd6','<span><small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential"></span>'));});},
+ HD7:function(){var h=document.querySelector('#root>header');if(!h)return;h.appendChild(el('div','pru-x pru-hd7','<span class="pru-hd7-r"></span><small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential"><span class="pru-hd7-r"></span>'));},
+ HD8:function(){var r=document.querySelector('#root>header .relative>.container-site');if(!r)return;r.style.position='relative';var m=el('div','pru-x pru-hd8','<span class="pru-hd8-c"><img src="'+MARK+'" alt="Prudential"></span><small>In Partnership With Prudential</small>');r.appendChild(m);
+  var mm=document.querySelector('#root>header .md\\:hidden');if(mm){mm.style.position='relative';mm.appendChild(el('div','pru-x pru-hd8 pru-hd8m','<span class="pru-hd8-c"><img src="'+MARK+'" alt="Prudential"></span>'));}},
+ HD9:function(){var r=document.querySelector('#root>header .relative>.container-site');if(!r)return;r.style.position='relative';r.appendChild(el('div','pru-x pru-hd9','<span class="pru-hd9-c"><img src="'+MARK+'" alt="Prudential"></span><small>Partner</small>'));},
+ HD10:function(){var r=document.querySelector('#root>header .relative');if(!r)return;r.appendChild(el('div','pru-x pru-hd10','<small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential">'));},
+ HD11:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd11','<i></i><img src="'+LOGO+'" alt="Prudential">'));});document.documentElement.classList.add('pru-lh');},
+ HD12:function(){document.documentElement.classList.add('pru-hdc');var r=document.querySelector('#root>header .relative>.container-site');if(r)r.appendChild(el('span','pru-x pru-hd12','<i></i><span><small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential"></span>'));var mm=document.querySelector('#root>header .md\\:hidden');if(mm){mm.style.position='relative';mm.appendChild(el('span','pru-x pru-hd12m','<img src="'+LOGO+'" alt="Prudential">'));}},
+ HD13:function(){document.documentElement.classList.add('pru-hdc','pru-lh');[].forEach.call(document.querySelectorAll('header a[aria-label="Haven Rock home"]>span>span.flex-col'),function(c){c.appendChild(el('span','pru-x pru-hd13','<small>In Partnership With</small><img src="'+LOGO+'" alt="Prudential">'));});},
+ HD14:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-hd pru-hd14','<i></i><img src="'+LOGO+'" alt="Prudential">'));});if(!window.__pruSc){window.__pruSc=1;var f=function(){document.documentElement.classList.toggle('pru-sc',scrollY>80);};addEventListener('scroll',f,{passive:true});f();}},
+ N:function(){hb(function(sp){sp.appendChild(el('span','pru-x pru-n','<i></i><img src="'+LOGO+'" alt="Prudential">'));});},
  W:function(){var s=[].slice.call(document.querySelectorAll('main>section')).filter(function(x){return /WHAT SETS US APART/i.test(x.innerText.slice(0,40));})[0];var u=s&&s.querySelector('ul');if(!u)return;u.after(el('div','pru-x pru-w','<img src="'+LOGO+'" alt="Prudential"><p>'+PH+'</p>'));},
  F:function(){var ss=document.querySelectorAll('main>section');var s=ss[ss.length-1];var c=s&&s.querySelector('.container-site');if(!c||!/START BUILDING/i.test(s.innerText.slice(0,60)))return;c.appendChild(el('div','pru-x pru-f','<img src="'+LOGO+'" alt="Prudential"><p>'+PH+'</p>'));},
  A:function(){var s=document.querySelector('main>section:first-child');if(!s)return;s.after(el('div','pru-x pru-a','<img src="'+LOGO+'" alt="Prudential"><span class="pru-vr"></span><p><strong>'+PH+'</strong><span>'+PHX+'</span></p>'));},
@@ -87,9 +116,10 @@ var BUILD={
  L3:function(){lock('l3','<span class="pru-lk-rule"></span><div class="pru-lk-row">'+HRW()+'<span class="pru-lk-x">&amp;</span><img class="pru-lk-pl" src="'+LOGO+'" alt="Prudential"></div><span class="pru-lk-rule"></span>');},
  E:function(){var m=document.querySelector('main');if(!m)return;var cs=[].slice.call(m.children).filter(function(x){return x.querySelector('input');})[0];if(!cs)return;cs.after(el('div','pru-x pru-e','<div class="pru-e-in"><img src="'+LOGO+'" alt="Prudential"><p>'+PHX+' Line about the insurance products being issued by Prudential (only if that is the case).</p></div>'));}
 };
-var WHERE={S1:'/',S2:'/',H1:'/',H2:'/',H3:'/',H4:'/',H5:'/',H6:'/',H7:'/',H8:'/',H9:'/',H10:'/',H11:'/',H12:'/',H13:'/',H14:'/',N:'*',W:'/',F:'/',B:'/',A:'/',C:'/about',D:'*',E:'/tools/life-insurance-needs',P1:'/',P2:'/',P3:'*',P4:'/request-an-introduction',P5:'/',P6:'/',L1:'/',L2:'/',L3:'/'};
+var WHERE={HD12:'*',HD13:'*',HD14:'*',HD9:'*',HD10:'*',HD11:'*',HD6:'*',HD7:'*',HD8:'*',HD5:'*',HD1:'*',HD2:'*',HD3:'*',HD4:'*',S1:'/',S2:'/',H1:'/',H2:'/',H3:'/',H4:'/',H5:'/',H6:'/',H7:'/',H8:'/',H9:'/',H10:'/',H11:'/',H12:'/',H13:'/',H14:'/',N:'*',W:'/',F:'/',B:'/',A:'/',C:'/about',D:'*',E:'/tools/life-insurance-needs',P1:'/',P2:'/',P3:'*',P4:'/request-an-introduction',P5:'/',P6:'/',L1:'/',L2:'/',L3:'/'};
 function HRW(){return '<span class="pru-lk-hr"><img src="'+new URL('brand/hr-monogram.png',base).href+'" alt=""><span>HAVEN ROCK<small>PRIVATE WEALTH</small></span></span>';}
 function lock(k,html){var p=document.querySelector('main>section:first-child .hero-center > p:last-of-type');if(!p)return;p.after(el('div','pru-x pru-'+k+' pru-lk',html));}
+function hb(f){document.documentElement.classList.add('pru-hdc');[].forEach.call(document.querySelectorAll('header a[aria-label="Haven Rock home"]>span'),f);}
 function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e;}
 function apply(){
  var r=route();
